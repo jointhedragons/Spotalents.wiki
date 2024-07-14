@@ -1,64 +1,580 @@
-HRMS Documentation
-Overview 
-Description
-HRMS is a system designed to assist recruiters (HR) in finding the right applicants for jobs and offering the right opportunities to the applicants.
-Usage
-HRMS helps recruiters find the right candidates for job postings. Here are the main user roles and their capabilities:
-Workflow
-    1. Recruiters:
-        ◦ Post a job with all relevant details.
-        ◦ Track and manage applications.
-        ◦ Schedule interviews and send updates to applicants.
-        ◦ Generate reports and analytics.
-    2. Applicants:
-        ◦ View job postings.
-        ◦ Apply for jobs.
-        ◦ Track their application status.
-    3. Super Users (Premium Users):
-        ◦ Access premium job postings.
-        ◦ Use advanced applicant tracking and analytics.
-        ◦ Get priority scheduling for interviews.
-        ◦ Receive personalized updates and participate in exclusive webinars.
-Features
-General-Purpose Abilities
-    • Post and share job details online.
-    • Manage and track applicants efficiently.
-    • Compare two applicants.
-    • Provide general analysis of job post and application state.
-    • Schedule interviews with applicants.
-    • Send automated emails for application updates.
-    • Track applicants with multiple applications.
-    • Generate HR-related reports and analytics.
-Exclusive Features for Premium Users (Dragons)
-    • Access to exclusive premium job postings.
-    • Advanced applicant tracking for multiple applications.
-    • Priority scheduling for interviews.
-    • Personalized automated email updates.
-    • Premium analytics and reports about the job market.
-    • Specialized comparison features for applicant groups.
-    • Access to exclusive HR webinars and training sessions.
-    • Detailed interviewer profiles and recorded session analysis.
+Here is the markdown (md) format for your content:
 
+```markdown
+# Class Diagram
 
-Suggestions for Enhancements and Modifications (Later Plans)
-    1. Enhanced Search Functionality:
-        ◦ Implement advanced search filters for both recruiters and applicants, enabling them to find specific jobs or candidates more easily.
-    2. AI-Powered Recommendations:
-        ◦ Integrate an AI system to provide job recommendations to applicants based on their profiles and past applications.
-        ◦ Provide recruiters with candidate recommendations based on job requirements and candidate profiles.
-    3. Integration with Third-Party Services:
-        ◦ Integrate with popular job boards and social media platforms to automatically post job listings and fetch applications.
-        ◦ Enable synchronization with calendar applications for interview scheduling.
-    4. Enhanced Security Measures:
-        ◦ Implement two-factor authentication (2FA) for users to enhance account security.
-        ◦ Conduct regular security audits to identify and fix vulnerabilities.
-    5. Performance Optimization:
-        ◦ Optimize the backend and database queries to improve the performance and speed of the system, especially when handling large volumes of data.
-    6. Customizable Reports and Dashboards:
-        ◦ Allow users to create customizable reports and dashboards tailored to their specific needs and preferences.
-    7. Gamification for Applicants:
-        ◦ Introduce gamification elements such as badges and rewards for applicants who complete their profiles or engage with the platform regularly.
-    8. Multilingual Support:
-        ◦ Add support for multiple languages to cater to a diverse user base.
-    9. Comprehensive Analytics:
-        ◦ Provide more in-depth analytics and insights into the job market trends, applicant behaviors, and recruiter activities.
+![Class Diagram](path_to_class_diagram_image)
+
+# System End Points
+
+## Recruiter
+
+### addCategory
+**URL:** `127.0.0.1:8000/api/recruiter/category`  
+**Method:** `POST`  
+**Body:**
+```json
+{
+    "name": "backend"
+}
+```
+
+**Response Success (Created 201):**
+```json
+{
+    "id": 2,
+    "name": "frontend"
+}
+```
+
+**Response Failed (Bad Request 400):**
+```json
+{
+    "name": [
+        "category with this name already exists."
+    ]
+}
+```
+
+**Response Failed (Bad Request 400):**
+```json
+{
+    "name": [
+        "This field is required."
+    ]
+}
+```
+
+### getCategories
+**URL:** `127.0.0.1:8000/api/recruiter/category`  
+**Method:** `GET`  
+**Body:** None
+
+**Response Success (OK 200):**
+```json
+[
+    {
+        "id": 1,
+        "name": "backend"
+    }
+]
+```
+
+### addRecruiter
+**URL:** `127.0.0.1:8000/api/recruiter/`  
+**Method:** `POST`  
+**Body:**
+```json
+{
+    "user": {
+        "username": "admin2",
+        "email": "admin2@gmail.com"
+    },
+    "date_of_birth": "1955-04-13"
+}
+```
+
+**Response Failed (Bad Request 400):**
+```json
+{
+    "username": [
+        "A user with that username already exists."
+    ]
+}
+```
+
+**Response Success (Created 201):**
+```json
+{
+    "id": 2,
+    "date_of_birth": "1955-04-13"
+}
+```
+
+### postJob
+**URL:** `127.0.0.1:8000/api/recruiter/job`  
+**Method:** `POST`  
+**Body:**
+```json
+{
+    "recruiter": 1,
+    "category": 1,
+    "name": "backend",
+    "description": "LK",
+    "candidates_number": 2,
+    "is_application": true,
+    "application": [
+        "Hello There",
+        "Second Application"
+    ]
+}
+```
+
+**Response Success (Created 201):**
+```json
+{
+    "id": 1,
+    "recruiter": 1,
+    "category": 1,
+    "name": "backend",
+    "description": "LK",
+    "candidates_number": 2,
+    "application": 1,
+    "active": false
+}
+```
+
+**Response Failed (Bad Request 400):**
+```json
+{
+    "application": [
+        "This field is required."
+    ]
+}
+```
+
+**Response Failed (Not Found 404):**
+```json
+{
+    "detail": "there is no applications"
+}
+```
+
+### showJobs
+**URL:** `127.0.0.1:8000/api/recruiter/jobs`  
+**Method:** `GET`  
+**Body:**
+```json
+{
+    "recruiter_id": 1
+}
+```
+
+**Response Success (OK 200):**
+```json
+[
+    {
+        "id": 1,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": 1,
+        "active": false
+    },
+    {
+        "id": 2,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": null,
+        "active": true
+    },
+    {
+        "id": 3,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": null,
+        "active": true
+    },
+    {
+        "id": 4,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": 14,
+        "active": true
+    },
+    {
+        "id": 5,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": null,
+        "active": true
+    },
+    {
+        "id": 6,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": 15,
+        "active": true
+    }
+]
+```
+
+### showAllRecruiters
+**URL:** `127.0.0.1:8000/api/recruiter/`  
+**Method:** `GET`  
+**Body:** None
+
+**Response Success (OK 200):**
+```json
+[
+    {
+        "id": 1,
+        "date_of_birth": "1955-04-13"
+    },
+    {
+        "id": 2,
+        "date_of_birth": "1955-04-13"
+    }
+]
+```
+
+### showApplicantsForJob
+**URL:** `127.0.0.1:8000/api/recruiter/job/1/applicant`  
+**Method:** `GET`  
+**Body:** None
+
+**Response Failed (Not Found 404):**
+```json
+{
+    "detail": "No JobPost matches the given query."
+}
+```
+
+**Response Success (OK 200):**
+```json
+[
+    {
+        "id": 1,
+        "date_of_birth": "1955-04-13"
+    }
+]
+```
+
+### scheduleInterview
+**URL:** `127.0.0.1:8000/api/recruiter/interview/schedule/1`  
+**Method:** `POST`  
+**Body:**
+```json
+{
+    "recruiter_id": 1,
+    "date": "2025-01-01"
+}
+```
+
+**Response Success (Created 201):**
+```json
+{
+    "applied": 1,
+    "date": "2025-01-01T00:00:00Z",
+    "attended": false,
+    "cancelled": false
+}
+```
+
+**Response Failed (Bad Request 400):**
+```json
+{
+    "message": [
+        "Interview already scheduled for this applicant"
+    ]
+}
+```
+
+### updateScheduledInterview
+**URL:** `127.0.0.1:8000/api/recruiter/interview/schedule/1`  
+**Method:** `PATCH`  
+**Body:**
+```json
+{
+    "recruiter_id": 1,
+    "date": "2025-01-02 00:04:00"
+}
+```
+
+**Response Success Canceled (OK 200):**
+```json
+{
+    "message": [
+        "Interview cancelled successfully"
+    ],
+    "cancelled": false
+}
+```
+
+**Response Failed (Bad Request 400):**
+```json
+{
+    "message": [
+        "Interview already scheduled for this date"
+    ]
+}
+```
+
+**Response Success Date (OK 200):**
+```json
+{
+    "message": [
+        "Interview scheduled successfully to 2025-01-02 00:04:00+00:00"
+    ],
+    "date": "2025-01-02T00:04:00Z"
+}
+```
+
+### updateApplicantStats
+**URL:** `127.0.0.1:8000/api/recruiter/job/applied/1/applicant`  
+**Method:** `PATCH`  
+**Body:**
+```json
+{
+    "approved": false
+}
+```
+
+**Response Success (OK 200):**
+```json
+{
+    "approved": false,
+    "message": "stats updated successfully to False"
+}
+```
+
+**Response Failed (Bad Request 400):**
+```json
+{
+    "approved": [
+        "This field is required."
+    ]
+}
+```
+
+### showJobInterviews
+**URL:** `127.0.0.1:8000/api/recruiter/job/1/interviews`  
+**Method:** `GET`  
+**Body:**
+```json
+{
+    "recruiter_id": 1
+}
+```
+
+### showAllInterviews
+**URL:** `127.0.0.1:8000/api/recruiter/interview`  
+**Method:** `GET`  
+**Body:**
+```json
+{
+    "recruiter_id": 1
+}
+```
+
+### Register
+**URL:** `127.0.0.1:8000/api/recruiter/register/`  
+**Method:** `POST`  
+**Body:**
+```json
+{
+    "username": "kall",
+    "email": "kall@gmail.com",
+    "password": "12345678",
+    "userprofile": {
+        "user_address": "non",
+        "user_role": "recruiter",
+        "user_dob": "1955-04-13"
+    }
+}
+```
+
+**Response token (Created 201):**
+```json
+```json
+{
+    "token": "afdf6710a01bcf96c0dcd16879a037c09f311cda",
+    "user_id": 3,
+    "username": "kall"
+}
+```
+
+## Applicant
+
+### createApplicant
+**URL:** `127.0.0.1:8000/api/applicant/`  
+**Method:** `POST`  
+**Body:**
+```json
+{
+    "user": {
+        "username": "user",
+        "email": "user@gmail.com"
+    },
+    "date_of_birth": "1955-04-13"
+}
+```
+
+**Response Failed (Bad Request 400):**
+```json
+{
+    "username": [
+        "A user with that username already exists."
+    ]
+}
+```
+
+**Response Success (Created 201):**
+```json
+{
+    "id": 2,
+    "date_of_birth": "1955-04-13"
+}
+```
+
+### applyJob
+**URL:** `127.0.0.1:8000/api/applicant/job/1`  
+**Method:** `POST`  
+**Body:**
+```json
+{
+    "user_id": 1,
+    "application": {
+        "1": "No",
+        "2": "Yes"
+    }
+}
+```
+
+**Response Success (Created 201):**
+```json
+{
+    "message": "Applied successfully"
+}
+```
+
+**Response Failed (Bad Request 400):**
+```json
+{
+    "message": "You have already applied for this job"
+}
+```
+
+### showApplicants
+**URL:** `127.0.0.1:8000/api/applicant/`  
+**Method:** `GET`  
+**Body:** None
+
+**Response Success (OK 200):**
+```json
+[
+    {
+        "id": 1,
+        "date_of_birth": "1955-04-13"
+    }
+]
+```
+
+### showJobs
+**URL:** `127.0.0.1:8000/api/applicant/job`  
+**Method:** `GET`  
+**Body:**
+```json
+{
+    "user_id": 1
+}
+```
+
+**Response Success (OK 200):**
+```json
+[
+    {
+        "id": 1,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": 1,
+        "active": false
+    },
+    {
+        "id": 2,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": null,
+        "active": true
+    },
+    {
+        "id": 3,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": null,
+        "active": true
+    },
+    {
+        "id": 4,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": 14,
+        "active": true
+    },
+    {
+        "id": 5,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": null,
+        "active": true
+    },
+    {
+        "id": 6,
+        "recruiter": 1,
+        "category": 1,
+        "name": "backend",
+        "description": "LK",
+        "candidates_number": 2,
+        "application": 15,
+        "active": true
+    }
+]
+```
+
+### showAppliedJobs
+**URL:** `127.0.0.1:8000/api/applicant/job/applied`  
+**Method:** `GET`  
+**Body:**
+```json
+{
+    "user_id": 1
+}
+```
+
+### Register
+**URL:** `127.0.0.1:8000/api/applicant/create`  
+**Method:** `POST`  
+**Body:**
+```json
+{
+    "user": {
+        "username": "Ahmed_Tarek_Radwan22",
+        "email": "tara2664@gmail.com",
+        "password": "ahmed123"
+    },
+    "date_of_birth": "1990-01-01"
+}
+```
+```
