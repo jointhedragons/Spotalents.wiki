@@ -3,7 +3,6 @@ Here is the markdown (md) format for your content:
 ```markdown
 # Class Diagram
 
-![Class Diagram](path_to_class_diagram_image)
 
 # System End Points
 
