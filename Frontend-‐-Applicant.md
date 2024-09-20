@@ -4,7 +4,9 @@
 - Components
 - Features
 - Design pattern
-__
+
+---
+
 # 1. **User Flow**
 
 ![Untitled-2024-09-16-2236](https://github.com/user-attachments/assets/26c09537-33e6-4fab-a218-b2ec407d6685)
