@@ -25,7 +25,8 @@
     1. User name
     2. Email
     3. Password
-    4. Sign up options: 
+    4. Job Title
+    5. Sign-up options: 
        - **LinkedIn** (preferred): This option highlights the benefits of connecting via LinkedIn.
        - **Google** (optional)
 
