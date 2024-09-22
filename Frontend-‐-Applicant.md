@@ -49,6 +49,7 @@
     - Job title
     - Company name
     - Application status (Pending, Scheduled, Approved, Denied)
+    - Short Report (For details Page we can set the full report)
 
 ---
 
