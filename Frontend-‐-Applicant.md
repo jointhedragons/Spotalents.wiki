@@ -99,30 +99,7 @@
 
 ---
 
-# 5. **Endpoints**
-   Define the back-end API endpoints:
-
-   - **POST** `/auth/signup`: 
-     - User registration.
-   
-   - **POST** `/auth/login`: 
-     - User authentication.
-   
-   - **GET** `/jobs`: 
-     - Fetch jobs with optional filters (e.g., location, salary).
-   
-   - **POST** `/jobs/apply`: 
-     - Apply to a job.
-   
-   - **GET** `/user/applications`: 
-     - Get the list of applications and their statuses.
-   
-   - **PATCH** `/user/profile`: 
-     - Update profile information.
-
----
-
-# 6. **Design Patterns**
+# 5. **Design Patterns**
    - **Authentication & Authorization**: 
      - Explain token-based authentication, role-based access control, etc.
    
