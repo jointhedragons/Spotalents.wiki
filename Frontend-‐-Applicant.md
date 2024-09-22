@@ -21,16 +21,27 @@
   - Overview of available actions and features, serving as the central hub for navigation.
 
 - **Sign-up and Sign-in Pages**: 
-  - **Sign-up Page**:
+  - **Sign-up Page (For Applicant)**:
     1. User name
     2. Email
     3. Password
     4. Sign up options: 
        - **LinkedIn** (preferred): This option highlights the benefits of connecting via LinkedIn.
        - **Google** (optional)
+
+  - **Sign-up Page (For Recruiter)**:
+    1. User name
+    2. Company name
+    3. Business Email
+    4. Mobile number
+    3. Password
+    4. Sign-up options: 
+       - **LinkedIn** 
+       - **Google**
+
   - **Sign-in Page**: 
     - Fields for email and password.
-    - Sign in options: 
+    - Sign-in options: 
        - **LinkedIn**
        - **Google**
 
